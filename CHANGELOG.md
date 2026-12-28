@@ -2,6 +2,11 @@
 
 Every change to Flare, generated from the commit history (`tools/changelog.py`). Versions before the repository existed were imported from their GitHub release notes.
 
+## 1.15.2 — 2026-12-28
+
+### Fixes
+- **player**: pause no longer dies for the rest of a session — the recorder retries failed requests (same user agent as playback, segments resolved after redirects), drops back to the live stream and restarts if it does give up; Quality list tells apart versions that share a name
+
 ## 1.15.1 — 2026-12-28
 
 ### Fixes
