@@ -2,6 +2,11 @@
 
 Every change to Flare, generated from the commit history (`tools/changelog.py`). Versions before the repository existed were imported from their GitHub release notes.
 
+## 1.14.2 — 2026-12-28
+
+### Fixes
+- **brand**: home-screen icon renders as a grey box on Fire OS 7 — shape background instead of a colour, burst kept inside the adaptive safe zone, xhdpi banner
+
 ## 1.14.1 — 2026-12-28
 
 ### Features
