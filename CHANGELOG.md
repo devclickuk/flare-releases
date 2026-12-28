@@ -2,6 +2,11 @@
 
 Every change to Flare, generated from the commit history (`tools/changelog.py`). Versions before the repository existed were imported from their GitHub release notes.
 
+## 1.16.1 — 2026-12-28
+
+### Fixes
+- **epg**: an empty answer from the panel is never kept — the guide keeps its listings and asks again; fix(search): Live TV / Movies / Series tabs, searches as you type, programmes across the guide window, record from long-press; ui(dock): tighter tabs with Sports added
+
 ## 1.16.0 — 2026-12-28
 
 ### Features
