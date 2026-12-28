@@ -2,6 +2,12 @@
 
 Every change to Flare, generated from the commit history (`tools/changelog.py`). Versions before the repository existed were imported from their GitHub release notes.
 
+## 1.15.0 — 2026-12-28
+
+### Features
+- **recordings**: record programmes from the guide — scheduled while they air from the live stream, listed under Favourites with play and delete; red dot on scheduled cells; pause, rewind and go-live land on the right positions
+- **player**: pause, rewind and fast-forward live TV with a 30-minute rolling recording of the channel
+
 ## 1.14.2 — 2026-12-28
 
 ### Fixes
