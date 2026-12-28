@@ -2,6 +2,11 @@
 
 Every change to Flare, generated from the commit history (`tools/changelog.py`). Versions before the repository existed were imported from their GitHub release notes.
 
+## 1.17.4 — 2026-12-28
+
+### Features
+- **settings**: a Changelog screen lists every version's changes, bundled with the build so it works offline
+
 ## 1.17.3 — 2026-12-28
 
 ### Fixes
