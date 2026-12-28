@@ -2,6 +2,11 @@
 
 Every change to Flare, generated from the commit history (`tools/changelog.py`). Versions before the repository existed were imported from their GitHub release notes.
 
+## 1.16.0 — 2026-12-28
+
+### Features
+- **sports**: Sports tab — live categories grouped by sport and competition with artwork, a Live now shelf, and a competition page of channels (iFollow clubs); keyword classifier with 'Other sports' as the catch-all
+
 ## 1.15.2 — 2026-12-28
 
 ### Fixes
