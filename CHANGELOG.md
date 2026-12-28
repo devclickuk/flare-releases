@@ -2,6 +2,11 @@
 
 Every change to Flare, generated from the commit history (`tools/changelog.py`). Versions before the repository existed were imported from their GitHub release notes.
 
+## 1.16.3 — 2026-12-28
+
+### Interface
+- **safe area**: every screen keeps a 5 % margin from the frame edge (TV overscan); the player's glass bar and side panels carry the margin themselves, the detail backdrop stays full-bleed
+
 ## 1.16.2 — 2026-12-28
 
 ### Features
