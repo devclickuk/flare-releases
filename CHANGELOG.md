@@ -2,6 +2,13 @@
 
 Every change to Flare, generated from the commit history (`tools/changelog.py`). Versions before the repository existed were imported from their GitHub release notes.
 
+## 1.13.0 — 2026-12-28
+
+### Features
+- **epg**: extra XMLTV listing sources (Freeview UK by default) fill the gaps where the provider has no data
+- **guide**: hide or lock a whole category group (UK | …, US | …) with one tick; individual categories behind the last row
+- **release**: automatic changelog and release notes from commit messages
+
 ## 1.12.2 — 2026-12-28
 
 - Movies and Series: posters about 50% larger (four per row instead of seven).
