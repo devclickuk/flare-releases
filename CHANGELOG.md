@@ -2,6 +2,11 @@
 
 Every change to Flare, generated from the commit history (`tools/changelog.py`). Versions before the repository existed were imported from their GitHub release notes.
 
+## 1.15.1 — 2026-12-28
+
+### Fixes
+- **player**: Quality marks the version playing; Aspect ratio is a list (Fit, Stretch, Fill screen, Zoom 110 %, Zoom 120 %) that visibly changes the picture and is remembered
+
 ## 1.15.0 — 2026-12-28
 
 ### Features
