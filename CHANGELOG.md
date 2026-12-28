@@ -2,6 +2,11 @@
 
 Every change to Flare, generated from the commit history (`tools/changelog.py`). Versions before the repository existed were imported from their GitHub release notes.
 
+## 1.17.3 — 2026-12-28
+
+### Fixes
+- **player**: subtitles are off by default on films and series; the choice in the Subtitles menu is remembered
+
 ## 1.17.2 — 2026-12-28
 
 ### Interface
