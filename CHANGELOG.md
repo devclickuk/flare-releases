@@ -2,6 +2,11 @@
 
 Every change to Flare, generated from the commit history (`tools/changelog.py`). Versions before the repository existed were imported from their GitHub release notes.
 
+## 1.16.2 — 2026-12-28
+
+### Features
+- **series**: full-width episode rows; watched episodes keep a full bar and Play resumes or moves on to the next unseen episode; ui(favourites): movies and series posters match their screens; fix(player): bar stays while paused, remote keys work after a touch start, resume point saved before returning; fix(updates): a manual check says why it could not tell; fix(sports): one load at a time, live tiles append without stealing focus; Diagnostics says Flare; QA sweep tooling and notes
+
 ## 1.16.1 — 2026-12-28
 
 ### Fixes
