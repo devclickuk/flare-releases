@@ -2,6 +2,11 @@
 
 Every change to Flare, generated from the commit history (`tools/changelog.py`). Versions before the repository existed were imported from their GitHub release notes.
 
+## 1.17.1 — 2026-12-28
+
+### Interface
+- remove the 5 % safe-area margin from every screen; fix(updates): long release notes scroll inside the update panel so Install now is always reachable, and the panel's notes are the commit subjects only
+
 ## 1.17.0 — 2026-12-28
 
 ### Features
