@@ -2,6 +2,14 @@
 
 Every change to Flare, generated from the commit history (`tools/changelog.py`). Versions before the repository existed were imported from their GitHub release notes.
 
+## 1.17.2 — 2026-12-28
+
+### Interface
+- **guide**: only the description scrolls, inside a two-line window; the header is taller so the Next line fits
+
+### Fixes
+- **player**: live pause and rewind switched off (it needed a second stream the provider refuses); a refused stream is retried instead of failing at once
+
 ## 1.17.1 — 2026-12-28
 
 ### Interface
