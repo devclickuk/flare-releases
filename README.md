@@ -9,8 +9,8 @@ updates itself from this page afterwards.
 ## Install on a Fire TV
 
 1. On the Fire TV, search for and install the **Downloader** app (it is in the Appstore).
-2. Open Downloader and enter this address:
-   `https://github.com/devclickuk/flare-releases/releases/latest/download/Flare-latest.apk`
+2. Open Downloader and enter this address: **`is.gd/flaretv`**
+   (the same file, spelled out: `https://github.com/devclickuk/flare-releases/releases/latest/download/Flare-latest.apk`)
 3. Downloader downloads Flare and Fire OS asks to install it. The first time, allow installs from Downloader when asked.
 4. Open **Flare**, sign in with your provider details. Settings > Launcher turns Flare into the TV's home screen (optional).
 
