@@ -2,6 +2,16 @@
 
 Every change to Flare, generated from the commit history (`tools/changelog.py`). Versions before the repository existed were imported from their GitHub release notes.
 
+## 1.17.0 — 2026-12-28
+
+### Features
+- **series, sports**: Up next at the end of an episode, mark watched, My teams with auto-record, and match lines on the Sports tiles
+  - Player: an Up next card (10 s countdown, Play now / Cancel) when an episode ends; Next episode in the panel; the following episode is worked out from the series so a box-set keeps rolling
+  - Series page: long-press an episode to mark it watched or unwatched
+  - Sports: My teams shelf (long-press a club -> Follow team), each card shows the game on now or the next one; a game is recorded automatically when a followed team plays
+  - Sports tiles show what is on now (●) or the next match with its start time, updated in place as EPG arrives
+  - Player: BACK while paused on the timeshift window returns to live and the next BACK leaves (isPlaying was false while the edge buffered, so it never exited)
+
 ## 1.16.3 — 2026-12-28
 
 ### Interface
