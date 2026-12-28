@@ -2,6 +2,11 @@
 
 Every change to Flare, generated from the commit history (`tools/changelog.py`). Versions before the repository existed were imported from their GitHub release notes.
 
+## 1.17.6 — 2026-12-28
+
+### Interface
+- category chips no longer run under the Newest and Filter chips; the focus zoom on buttons, chips and posters is smaller so nothing is clipped at the edges
+
 ## 1.17.5 — 2026-12-28
 
 ### Fixes
