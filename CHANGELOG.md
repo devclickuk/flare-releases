@@ -1,0 +1,21 @@
+# Changelog
+
+Every change to Flare, generated from the commit history (`tools/changelog.py`). Versions before the repository existed were imported from their GitHub release notes.
+
+## 1.12.2 — 2026-12-28
+
+- Movies and Series: posters about 50% larger (four per row instead of seven).
+
+## 1.12.1 — 2026-12-28
+
+- Guide: choosing a category in the selector now drops straight into the grid on the first channel instead of leaving you on the selector.
+
+## 1.12.0 — 2026-12-28
+
+- Guide rebuilt: focus now sits on channel rows instead of programme cells, so scrolling never stops or jumps back to the top while programme data loads. Fast scrolling keeps every press.
+- Preview window is a control: OK returns to that channel. BACK in the guide returns to live TV.
+- Apps is a grid of Fire TV's rectangular app banners instead of a sideways row of square icons.
+
+## 1.11.1 — 2026-12-28
+
+- Fixes the over-the-air updater introduced in 1.11.0 (the system's install prompt now opens correctly).
