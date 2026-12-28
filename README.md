@@ -30,6 +30,11 @@ new version. Nothing to reinstall.
 - Your own apps as a grid, optional home-screen launcher.
 - Settings for parental locks, hidden categories, EPG offset, diagnostics.
 
+## What changed
+
+See [CHANGELOG.md](CHANGELOG.md) — generated from the commit history with every release, and shown in the app when an
+update arrives.
+
 ## Reporting a problem
 
 Open an [issue](../../issues) with your Fire TV model, what you pressed, and what happened. The Settings > About >
