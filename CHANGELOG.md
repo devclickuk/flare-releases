@@ -2,6 +2,15 @@
 
 Every change to Flare, generated from the commit history (`tools/changelog.py`). Versions before the repository existed were imported from their GitHub release notes.
 
+## 1.14.1 — 2026-12-28
+
+### Features
+- **guide**: auto-scrolling synopsis, ruler scrolled with the rows, now line follows the clock, no shared UK prefix in the selector
+- **player**: the Quality menu lists just FHD/HD/SD, best first, instead of full channel names
+
+### Fixes
+- **settings**: UP goes to the previous row across section boundaries and reaches the tab bar only from the very first row
+
 ## 1.14.0 — 2026-12-28
 
 ### Features
