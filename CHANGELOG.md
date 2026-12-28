@@ -2,6 +2,15 @@
 
 Every change to Flare, generated from the commit history (`tools/changelog.py`). Versions before the repository existed were imported from their GitHub release notes.
 
+## 1.13.1 — 2026-12-28
+
+### Fixes
+- **guide**: BACK goes to the top of the channel list first, then to the channel playing in the preview; on the header it returns to the channel straight away
+- **release**: tag before writing the changelog so the release's own commits are included
+
+### Docs
+- **changelog**: v1.13.0
+
 ## 1.13.0 — 2026-12-28
 
 ### Features
