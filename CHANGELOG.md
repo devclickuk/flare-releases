@@ -2,6 +2,11 @@
 
 Every change to Flare, generated from the commit history (`tools/changelog.py`). Versions before the repository existed were imported from their GitHub release notes.
 
+## 1.17.19 — 2026-12-29
+
+### Fixes
+- **sports**: BACK closes a competition page again (the page's BACK handler is registered when the page opens and re-armed after a player round trip, instead of losing its turn to the main screen's); the club badge on a My teams card no longer blanks on rebind; fixture feed games on a clubs category are linked to the clubs' channels so OK watches or records them; the feed is prefetched on the Sports tab and cached in memory and on disk
+
 ## 1.17.18 — 2026-12-29
 
 ### Features
