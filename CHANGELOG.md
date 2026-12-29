@@ -2,6 +2,11 @@
 
 Every change to Flare, generated from the commit history (`tools/changelog.py`). Versions before the repository existed were imported from their GitHub release notes.
 
+## 1.17.26 — 2026-12-29
+
+### Features
+- **settings**: a Beta updates toggle (off by default) takes test builds from a beta pre-release instead of the stable release; About marks a beta build; tools/publish.py --beta publishes the beta channel
+
 ## 1.17.25 — 2026-12-29
 
 ### Fixes
