@@ -2,6 +2,11 @@
 
 Every change to Flare, generated from the commit history (`tools/changelog.py`). Versions before the repository existed were imported from their GitHub release notes.
 
+## 1.17.20 — 2026-12-29
+
+### Fixes
+- **sports**: a followed club's card shows its next real game from the fixture feed (the listings are only the fallback), with the club badge looked up by name when the channel carries no icon; the feed covers two weeks and the cups, is fetched per league in parallel, and is prefetched for the followed clubs' competitions first
+
 ## 1.17.19 — 2026-12-29
 
 ### Fixes
