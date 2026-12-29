@@ -2,6 +2,11 @@
 
 Every change to Flare, generated from the commit history (`tools/changelog.py`). Versions before the repository existed were imported from their GitHub release notes.
 
+## 1.17.7 — 2026-12-28
+
+### Features
+- **settings**: no more channel numbers from a third-party guide; Order channels chooses the provider's order or A to Z
+
 ## 1.17.6 — 2026-12-28
 
 ### Interface
