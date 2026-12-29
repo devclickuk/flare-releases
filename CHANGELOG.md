@@ -2,6 +2,11 @@
 
 Every change to Flare, generated from the commit history (`tools/changelog.py`). Versions before the repository existed were imported from their GitHub release notes.
 
+## 1.17.9 — 2026-12-29
+
+### Interface
+- **apps**: Choose apps is a Settings row, not a tile at the end of the Apps grid; the tab shows a hint until apps are chosen
+
 ## 1.17.8 — 2026-12-29
 
 ### Fixes
