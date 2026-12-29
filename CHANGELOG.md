@@ -2,6 +2,11 @@
 
 Every change to Flare, generated from the commit history (`tools/changelog.py`). Versions before the repository existed were imported from their GitHub release notes.
 
+## 1.17.13 — 2026-12-29
+
+### Fixes
+- **updates**: check on start and on resume every half hour instead of once per 6 hours, and retry after a failed check so the prompt appears when there is an update
+
 ## 1.17.12 — 2026-12-29
 
 ### Interface
