@@ -2,6 +2,11 @@
 
 Every change to Flare, generated from the commit history (`tools/changelog.py`). Versions before the repository existed were imported from their GitHub release notes.
 
+## 1.17.16 — 2026-12-29
+
+### Features
+- **sports**: Fixtures by day for a competition or a followed team, record a future game from the list, kick-off notice; feat(settings): pair a new Fire TV with a six-character code carrying the account and settings encrypted
+
 ## 1.17.15 — 2026-12-29
 
 ### Features
