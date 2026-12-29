@@ -2,6 +2,11 @@
 
 Every change to Flare, generated from the commit history (`tools/changelog.py`). Versions before the repository existed were imported from their GitHub release notes.
 
+## 1.17.18 — 2026-12-29
+
+### Features
+- **sports**: fixtures come from ESPN's public scoreboard as well as the listings, so competitions and clubs with no EPG still show what is coming; a followed team's card shows its next game from the feed
+
 ## 1.17.17 — 2026-12-29
 
 ### Performance
