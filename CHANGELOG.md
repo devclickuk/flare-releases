@@ -2,6 +2,11 @@
 
 Every change to Flare, generated from the commit history (`tools/changelog.py`). Versions before the repository existed were imported from their GitHub release notes.
 
+## 1.17.23 — 2026-12-29
+
+### Fixes
+- **player**: the live-format fallback also covers a stream that rendered and then died up to 45 s in (a broken HLS plays from its buffer for a while before the failing segments catch up)
+
 ## 1.17.22 — 2026-12-29
 
 ### Fixes
