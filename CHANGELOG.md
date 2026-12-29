@@ -2,6 +2,11 @@
 
 Every change to Flare, generated from the commit history (`tools/changelog.py`). Versions before the repository existed were imported from their GitHub release notes.
 
+## 1.17.12 — 2026-12-29
+
+### Interface
+- **search**: all results on one page instead of tabs; the keyboard's Next or Search key runs the search and closes the keyboard
+
 ## 1.17.11 — 2026-12-29
 
 ### Fixes
