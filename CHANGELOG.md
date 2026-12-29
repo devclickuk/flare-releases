@@ -2,6 +2,11 @@
 
 Every change to Flare, generated from the commit history (`tools/changelog.py`). Versions before the repository existed were imported from their GitHub release notes.
 
+## 1.17.21 — 2026-12-29
+
+### Fixes
+- **diagnostics**: a failed stream check prints the exception's own message, the stream host's address and what the player's own stack and HTTP/1.1 get, so a photo of the screen says why; the player shows the underlying error; Fire OS 6 devices use HTTP/1.1; fix(sports): club badges come from ESPN's team list (Wikipedia has no crest for clubs and "Wolves" is the animal); Follow team only offered on club channels; tools/mock: MOCK_SPORT_NOLOGO and MOCK_SPORT_ID_OFFSET
+
 ## 1.17.20 — 2026-12-29
 
 ### Fixes
