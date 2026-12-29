@@ -2,6 +2,11 @@
 
 Every change to Flare, generated from the commit history (`tools/changelog.py`). Versions before the repository existed were imported from their GitHub release notes.
 
+## 1.17.22 — 2026-12-29
+
+### Fixes
+- **player**: a live stream that fails before it gets going is retried once in the other format whatever the setting (the fallback used to run only in Auto and only if nothing had rendered), the format that plays is remembered and used first next time; tools/mock: MOCK_BROKEN_HLS
+
 ## 1.17.21 — 2026-12-29
 
 ### Fixes
