@@ -2,6 +2,11 @@
 
 Every change to Flare, generated from the commit history (`tools/changelog.py`). Versions before the repository existed were imported from their GitHub release notes.
 
+## 1.17.15 — 2026-12-29
+
+### Features
+- **player**: with nothing showing, UP or DOWN first brings up the bar on the current channel; the bar's synopsis scrolls in place like the guide
+
 ## 1.17.14 — 2026-12-29
 
 ### Features
