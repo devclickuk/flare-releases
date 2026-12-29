@@ -2,6 +2,12 @@
 
 Every change to Flare, generated from the commit history (`tools/changelog.py`). Versions before the repository existed were imported from their GitHub release notes.
 
+## 1.17.24 — 2026-12-29
+
+### Fixes
+- **sports**: a followed club's card is always a card (a club whose channel has no listings was laid out as a competition tile, so it showed the league artwork with the fixture text clipped away); its badge comes from ESPN only (Wikipedia answered with a photograph); the badge is preferred over the provider's generic league icon; the fixture feed is fetched once per league at a time, a failed day is retried, an empty answer never overwrites the cache and is not latched on the tab; Diagnostics lists each followed club's badge, icon, league, feed size and next game
+- **sports**: more club-name aliases so badges and fixtures match provider names like Sheffield Utd, Newcastle, Brighton, West Brom
+
 ## 1.17.23 — 2026-12-29
 
 ### Fixes
