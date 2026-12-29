@@ -2,6 +2,11 @@
 
 Every change to Flare, generated from the commit history (`tools/changelog.py`). Versions before the repository existed were imported from their GitHub release notes.
 
+## 1.17.17 — 2026-12-29
+
+### Performance
+- **sports**: the shelves, tile lines and every listing arrival are worked out off the main thread, and an empty tab is not re-downloaded on every switch; fix(fixtures): the listings are fetched for the competition's channels and the empty message is centred
+
 ## 1.17.16 — 2026-12-29
 
 ### Features
