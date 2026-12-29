@@ -2,6 +2,11 @@
 
 Every change to Flare, generated from the commit history (`tools/changelog.py`). Versions before the repository existed were imported from their GitHub release notes.
 
+## 1.17.11 — 2026-12-29
+
+### Fixes
+- **diagnostics**: the built-in portal address is not shown; only a server the user entered is
+
 ## 1.17.10 — 2026-12-29
 
 ### Fixes
