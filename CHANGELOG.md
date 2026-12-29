@@ -2,6 +2,11 @@
 
 Every change to Flare, generated from the commit history (`tools/changelog.py`). Versions before the repository existed were imported from their GitHub release notes.
 
+## 1.17.10 — 2026-12-29
+
+### Fixes
+- **settings**: Use as home screen explains it cannot work on Fire OS 7 and newer instead of offering a Home-button choice Amazon overrides
+
 ## 1.17.9 — 2026-12-29
 
 ### Interface
