@@ -2,6 +2,11 @@
 
 Every change to Flare, generated from the commit history (`tools/changelog.py`). Versions before the repository existed were imported from their GitHub release notes.
 
+## 1.17.25 — 2026-12-29
+
+### Fixes
+- **settings**: UP on the first row stays on the row instead of jumping to the Settings icon (the screen's own dock item); BACK still parks on the dock
+
 ## 1.17.24 — 2026-12-29
 
 ### Fixes
