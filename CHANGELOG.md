@@ -2,6 +2,11 @@
 
 Every change to Flare, generated from the commit history (`tools/changelog.py`). Versions before the repository existed were imported from their GitHub release notes.
 
+## 1.17.8 — 2026-12-29
+
+### Fixes
+- **guide**: channel order works as before (familiar channels first), only the wording changed; Settings row Order channels; ui(movies, series): Category opens in the side panel and sits inline with Sort and Filter
+
 ## 1.17.7 — 2026-12-28
 
 ### Features
