@@ -2,6 +2,11 @@
 
 Every change to Flare, generated from the commit history (`tools/changelog.py`). Versions before the repository existed were imported from their GitHub release notes.
 
+## 1.17.14 — 2026-12-29
+
+### Features
+- update check on every start; no Apps tab until apps are chosen; the guide highlights the channel playing when you come back; My teams cards show the club badge and the next fixture; search field sits below the header; settings rows no longer zoom on focus; BACK closes a Sports competition page again
+
 ## 1.17.13 — 2026-12-29
 
 ### Fixes
