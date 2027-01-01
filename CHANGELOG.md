@@ -2,6 +2,201 @@
 
 Every change to Flare, generated from the commit history (`tools/changelog.py`). Versions before the repository existed were imported from their GitHub release notes.
 
+## 1.21 — 2027-01-01
+
+### Features
+- **hue**: the music lights hit on every beat with a new random colour; 1.20.5
+  The user: "the music sync to hue lights is no where near good enough, I want
+  bold dramatic changes to the beat of the music, each beat different random
+  colour".
+  - Every beat (MusicAnalysis counts them so a slow poll still sees each; onset
+    threshold eased to avg*1.18, 220 ms apart) every light snaps (CLIP v2
+    dynamics.duration 0) to a fully saturated colour at least a quarter of the
+    wheel from the last one, at 100% brightness, then fades (duration 350 ms) to
+    a 14% glow ready for the next hit. Nothing is sent between beats.
+  - Hue.setLights takes an optional durationMs; the sender sends the hit then the
+    glow for the zone. Emulator: 57 hits in 30 s, 55 distinct colours, three
+    lights. start() says why it stays off (ambient off / not configured / no
+    lights placed).
+- **dock, music, search**: Search is a dock item; the Music tab is a poster grid like Movies and Series; Search finds music; 1.20.2
+  The user: "the search was not moved into the menu like asked" and "the new music
+  design is still not great, it does not look like movies or series and I can't
+  click down into it to browse that section".
+  - Dock: the search icon leaves the top-right corner and becomes a dock item after
+    Favourites (icon + sliding name like the tabs); the gear stays apart, so the
+    sweep ends on Search.
+  - Music tab rebuilt on fragment_grid (the layout of Movies and Series): a section
+    chip opens YouTube Music's home sections in the side panel and the chosen one
+    fills a 5-column grid of square posters (item_music_poster); focus leads from the
+    chip into the tiles as soon as they load; a Continue listening row (MusicPlayer
+    .history, this TV only) and the song playing along the bottom (view_music_now,
+    included in fragment_grid, shown only by Music).
+  - Search: YouTube runs in parallel with the local catalogue and its songs are
+    appended as a Music section (MusicHit rows play with the other results as the
+    queue), in both the typing path and the Enter path (commitSearch had its own).
+- **music**: shelves of music picked for you, search as a shelf, sign in to YouTube; search in the dock sweep; 1.20.0
+  The user: "it should recommend me music not just be a search screen, the layout
+  needs match other pages and maybe we can even login to our youtube account" and
+  "when I get to the end of the menu now it goes to settings and skips search,
+  maybe we should bring search inside the top menu now but still leave settings out".
+  - YouTubeEngine.musicHome(): YouTube Music's home shelves through the engine
+    (FlareMusic shim in the engine: musicShelves, trendingShelves, open, signedIn,
+    accountName, signOut, signIn/cancelSignIn over the device-code flow).
+  - MusicFragment is shelves like Home (item_header + item_row + item_home_card):
+    a Search card and a Sign in card lead the first shelf; a video card plays its
+    shelf from that song, a mix card (RD…) opens its mix, a chart or playlist card
+    opens its tracks in the side panel with Play all/Shuffle; search results become
+    the first shelf. The header says "Music for you" only once signed in.
+  - Sign in: the side panel shows the code to type at google.com/device and waits;
+    on completion the shelves reload; the account card offers Sign out.
+  - Dock: left/right sweep the tabs and end on Search; the gear sits apart (LEFT
+    from it lands on Search).
+- **dock**: icons only, the focused item's name slides out; 1.19.3
+  The user: "the menu at the top has too much stuff on… animated menu that only
+  shows the text of the one you are highlighted, rest just have icons" / "Yes
+  build the menu".
+  - ui/Dock.kt hides every tab's label and shows the focused one through a
+    ChangeBounds + Fade transition on the dock (160 ms; snaps with Motion off),
+    the neighbours gliding over to make room; one transition per frame so a sweep
+    across the dock moves smoothly. It wraps the main screen's own focus listener
+    (focus selects the tab), so the expanded name is always the current screen's,
+    which keeps its accent fill.
+  - Each item carries its name as a content description for TalkBack.
+  - Hue music diagnostics (the user: "the lights don't work with the music"): the
+    analysis logs the PCM format it receives, and the sender logs a sample of the
+    bands and the buffer age every couple of seconds.
+- **music**: play the video, not just the sound; 1.19.2
+  The user: "why is it not playing the video it's just the audio it's YouTube, play
+  YouTube" and "it does not stop the tv sound".
+  - Each item is now the DASH manifest SmartTube's engine builds from the video's
+    formats (YouTubeMPDBuilder), served from memory by MusicDataSourceFactory and
+    played by Media3's DashMediaSource, which reads YouTube's media in bounded byte
+    ranges (an open-ended range gets 403) and adapts the picture to the line.
+  - MusicPlayerActivity: the video full screen through a PlayerView on the music
+    service's player; BACK returns to the tab with the song going on; the
+    now-playing bar brings the picture back.
+  - The audio fetcher and the growing-file source are gone (no whole-file downloads).
+  - Starting a song stops the guide's or home's preview (Timeshift.stop()), and the
+    live player pauses the music when a channel opens.
+- **music**: Music tab on SmartTube's YouTube engine — search, play audio-only, Hue reacts to the sound; 1.19.0
+  The user: "what if we integrate the full YouTube engine from that SmartTube thing
+  and I can play music from there" / "Build it". Spotify was looked at first and is
+  closed to third-party players for his accounts (audio key refused), so the music
+  comes from YouTube through SmartTube's MIT engine, vendored under engine/ (see
+  engine/README.md for provenance and our patches).
+  - engine/: MediaServiceCore (youtubeapi, mediaserviceinterfaces) and SharedModules
+    (sharedutils, commons-io, j2v8) as five library modules; FormatInfoWrapper prefers
+    clients whose formats carry URLs — the 2026 TV/web clients answer SABR only — and
+    TV_DOWNGRADED answers with fully served URLs for every format.
+  - music/YouTubeEngine: search and the best audio-only stream of a video.
+  - music/AudioFetcher: the file is fetched in bounded ranges (tail first) to a 400 MB
+    cache before it plays — some clients' media URLs serve ranges only, and a complete
+    file seeks and replays instantly.
+  - music/MusicService + MusicPlayer: a Media3 media session service so the queue goes
+    on across tabs and the remote's play/pause/skip work anywhere.
+  - music/MusicAnalysis + ui/player/HueMusic: a tee in the audio sink reads the PCM
+    (bass/mids/highs, loudness, beat); with Hue ambient on, zones take their colour
+    from the bands and their brightness from the loudness and the beat.
+  - ui/music/MusicFragment: dock tab between Sports and Favourites; search on the
+    keyboard's Search key, results as rows, the song playing along the bottom.
+  - tools/music_test.py drives it on the emulator (--hue counts the mock bridge's PUTs).
+- **experience**: Sound on the guide preview and Sound on the home preview, both on by default (user: 'add a setting for the preview as well but let’s default them both to on'); 1.18.7
+- **hue**: Reaction gains Instant (40 ms samples, no smoothing) and the sender no longer waits for the sampler: each zone's latest colour goes out as soon as the bridge answered the last one, lights of a zone set together in one CLIP v2 request; 1.18.5
+- **hue**: Reaction gains Rapid (70 ms samples, 95 % of each new colour) for near-instant following; 1.18.4
+
+### Interface
+- **changelog**: each line keeps the gist — version tags stripped, long commit bodies cut at 170 characters; 1.18.2
+- **settings**: sections as cards (user: 'the list is way to long so need fully redesign') — eight cards with a live summary line and two values each, OK opens the section's rows in the side panel with a line under each row and its value; rows stay open while a value cycles and the panel re-opens on the same row; BACK returns to the card. The side panel's rows gain sub and value slots and a staysOpen flag, and a replaced panel no longer runs its onDismiss. Changelog (user: 'need more sections within that and layouted nicely', then 'only want 1 col'): one card per version with counts and New / Improved / Fixed stacked, bullets in two text columns under their scope, commit tags stripped; 1.18.1
+
+### Fixes
+- **music, search, trailers**: BACK stops the song, the song plays in a side column, Search is a tab, trailers in Flare's player; 1.20.4
+  The user: "the music does not stop playing when I close the video (press back)",
+  "there is that bottom small player, no way to get to it though, maybe that
+  should be a side column", "the movie trailers are not using the new YouTube
+  player they are using the old one", "the search menu item does not open the
+  search page like every other page does … it needs work like the other tabs".
+  - MusicPlayerActivity: BACK stops the song (OnBackPressedCallback); the Home
+    key pauses it and closes the screen, so coming back lands on the Music tab
+    with the song in its column (render on onStart; pause emits).
+  - The song plays as a column down the right of the Music tab (view_music_now is
+    vertical now; fragment_grid = chips, then [content | column] where the column
+    is gone unless Music shows it). RIGHT from the last column of the grid (and
+    from a Continue card) lands on the column's play button; the artwork and title
+    reopen the video.
+  - Search: SearchActivity became SearchFragment (TabFragment) hosted as the last
+    dock tab; the dock item is a tab like the others (no click-to-open-activity);
+    the page's own brand block is gone; BACK clears results first; the remote's
+    search key enters the tab. Manifest entry removed.
+  - Trailers: DetailActivity plays the trailer through YouTubeEngine and
+    MusicPlayer (the new player) instead of the WebView or the YouTube app; the
+    Settings row for it is removed.
+- **music**: a way in to your YouTube account; 1.20.3
+  The user: "how do I sign in?" — the poster-grid rebuild had dropped the sign-in
+  card. The spare chip beside the section chip is "Sign in to YouTube" (the account
+  name once signed in, opening the panel with Sign out), and the sections panel's
+  first row does the same. The device-code panel shows the code to type at
+  google.com/device and waits, as before.
+- **hue, dock**: the music lights hit on the beat; the current screen's name stays out in the dock; 1.20.1
+  The user: "the lights on music should be on beats to help you feel the music" and
+  "when on guide it shows the wording but when I scroll down to the guide section
+  the wording disappears until I scroll back to the menu".
+  - HueMusic: a beat sends the lights at once (outside the 130 ms pacing, at most
+    one such burst every 70 ms) and the brightness rides a pulse that is full on
+    the kick and halves every 110 ms, over a loudness floor; the onset detector
+    compares the bass with its whole last second and allows one beat per 250 ms.
+  - Dock: the current screen's name stays out when focus moves into the content
+    (Dock.sync after markTabs; reveal shows a name when the item is selected or
+    focused).
+- **hue**: the film ambient is exactly as it was; only the music lights are paced; 1.19.6
+  The user: "the rapid option for hue worked perfect on films before by the way so
+  I don't want that changing, if I have to make a change for music fine but for tv
+  it was perfect". HueAmbient goes back to the 1.19.3 sender (no request spacing,
+  no back-off); the 130 ms pacing and the pause after a timeout stay in HueMusic only.
+- **settings**: the grid moves like a grid, and each card says what its section is; 1.19.5
+  The user: "it's a grid but I can't navigate it like a grid… if I press up it then
+  takes me to square 4" and "it shows the setting on each card that's wrong it
+  should be a description of what that section is".
+  - SettingsScrollView's UP handling was written for the old one-column list and
+    moved to the previous child; it now moves a whole row (the grid's column count)
+    and the cards carry explicit nextFocus ids for up/down/left/right, so the
+    column and the row are kept however the grid is laid out.
+  - Cards show the section's description instead of a summary of its current
+    values, and the value chips are gone.
+- **dock, hue**: left/right along the dock by position, no focus steal from Music; disco music lights that the bridge can keep up with; 1.19.4
+  The user: "when I press right it gets to music then goes back to home" and "the
+  music thing still not working one light is green one is blue they never change
+  … I want like disco light effects changing color and brightness to the audio".
+  - Dock: the Music tab's onShown focused its search field on mere dock focus, which
+    pulled focus out of the dock and the main screen parked it on the first tab;
+    the field now takes focus only when the tab is entered (focusFirst). Left/right
+    along the dock move by position (Dock.step, from the main screen's key listener)
+    instead of a geometry-based focus search on items that are growing or gliding.
+  - Music lights: the TV's log showed "set 1 lights: timeout" every six seconds —
+    at "rapid" the sender flooded the real bridge (a PUT per zone as fast as it
+    answered), its queue filled and nothing moved; the first colours stuck. The
+    sender now spaces requests 130 ms apart (both HueMusic and HueAmbient) and
+    pauses 700 ms after a timeout (Hue.setLights reports success).
+  - Colour: band ratios barely move within a song, so the lights sat at one colour
+    each. Now every beat steps the colour round the wheel (highs step further),
+    saturation follows the music, loudness sets the level and the beat flashes;
+    zones sit a third of the wheel apart.
+- **music**: play while the song arrives instead of after the whole file; 1.19.1
+  The user: "search works but I pressed a video and it didn't play". The TV's log
+  showed why: the first song was a 72 MB file and the stick pulled it at ~144 KB/s,
+  so "playing" came 8 minutes after the tap.
+  - AudioFetcher now fetches head (512 KB), then tail (256 KB, the webm seek index),
+    then the middle, in a coroutine; Download publishes what is on disk.
+  - GrowingFileDataSource reads the file as it grows, waiting for bytes not yet
+    there (within reason), so playback starts once the head and tail are in.
+  - A complete file in the cache still plays through a plain file URI.
+  - Ranges are retried three times (the TV saw "Connection reset by peer").
+  - Fixed in the data source: a zero-length read must return 0 (END_OF_INPUT there
+    corrupted Media3's counters and crashed the extractor at ~11 s), and the writer
+    has its own descriptor so the reader's seeks never move its pointer.
+- **strings**: typographic apostrophe in the guide sound description
+- **home**: the hero's live picture plays with sound, like the guide's preview (user: 'the video that’s playing at the top has no audio'); 1.18.6
+- **hue**: the brightness peak is reached on a normal picture — each zone's brightness is its luma against the picture's brightest zone (never below 0.6, so dark scenes stay dim) instead of an absolute scale that sat near half; 1.18.3
+
 ## 1.18.0 — 2026-12-31
 
 ### Features
